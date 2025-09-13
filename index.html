@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixli - AI-Powered Image Analysis Chrome Extension</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --panel: #1a1a1a;
+            --text: #f5f5f5;
+            --muted: #9ca3af;
+            --border: #2d2d2d;
+            --brand: #3b82f6;
+            --brand-700: #2563eb;
+            --brand-900: #1e40af;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at top, #1c1c1c, #0f0f0f);
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, var(--brand), var(--brand-700));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(180deg, var(--brand-700), var(--brand-900));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(45deg, var(--brand-700), var(--brand-900));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(45deg, var(--brand), var(--brand-700));
+            opacity: 0.3;
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .browser-mockup {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+
+        .browser-header {
+            height: 40px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .dot-red {
+            background: #ff5f56;
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+
+        .dot-green {
+            background: #27c93f;
+        }
+
+        /* Animation for the demo image */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating-img {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bg-blue{
+            background-color: rgb(1 61 223);
+        }
+    </style>
+</head>
+
+<body class="gradient-bg">
+    <!-- Header/Navigation -->
+    <header class="container mx-auto px-4 py-6 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 rounded-lg bg-blue flex items-center justify-center">
+                <div>
+                    <img src="./logo.jpg" alt="">
+                </div>
+            </div>
+            <span class="text-xl font-bold">Pixli</span>
+        </div>
+
+        <nav class="hidden md:flex space-x-8">
+            <a href="#features" class="hover:text-blue-400 transition">Features</a>
+            <a href="#how-it-works" class="hover:text-blue-400 transition">How It Works</a>
+            <a href="#pricing" class="hover:text-blue-400 transition">Pricing</a>
+            <a href="#faq" class="hover:text-blue-400 transition">FAQ</a>
+        </nav>
+
+        <div>
+            <a href="#" class="btn-primary">Add to Chrome</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16 md:py-24">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Turn Images into <span class="highlight">Powerful
+                        Prompts</span> with AI</h1>
+                <p class="text-xl text-gray-300 mb-8">Pixli analyzes any image on the web and generates detailed
+                    descriptions, tags, and creative prompts instantly.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#" class="btn-primary text-center">Get Started Now</a>
+                    <a href="#how-it-works"
+                        class="px-6 py-3 border border-gray-700 rounded-xl text-center font-medium hover:bg-gray-800 transition">See
+                        How It Works</a>
+                </div>
+                <div class="mt-8 flex items-center space-x-2 text-gray-400">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>No data collection • Works on most sites</span>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 flex justify-center">
+                <div class="browser-mockup w-full max-w-md">
+                    <div class="browser-header">
+                        <div class="browser-dot dot-red"></div>
+                        <div class="browser-dot dot-yellow"></div>
+                        <div class="browser-dot dot-green"></div>
+                    </div>
+                    <div class="p-4 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1682687980961-78fa83781450?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                            alt="Pixli in action" class="rounded-lg floating-img">
+                    </div>
+                    <div class="p-4 bg-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                            <i class="fas fa-bolt text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium">Pixli Analysis Ready</p>
+                            <p class="text-xs text-gray-400">Click to generate prompt</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Cloud -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <p class="text-gray-400">Works seamlessly on your favorite sites</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+            <div class="w-24 h-24 rounded-xl bg-gray-800 flex items-center justify-center">
+                <i class="fab fa-google text-3xl text-blue-400"></i>
+            </div>
+            <div class="w-24 h-24 rounded-xl bg-gray-800 flex items-center justify-center">
+                <i class="fab fa-pinterest text-3xl text-red-500"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Powerful Features</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Pixli enhances your browsing experience with AI-powered image
+                analysis</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-magic text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Instant Analysis</h3>
+                <p class="text-gray-400">Get detailed descriptions and prompts from any image with a single click.</p>
+            </div>
+
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-brain text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">AI-Powered</h3>
+                <p class="text-gray-400">Advanced machine learning models understand content and context of images.</p>
+            </div>
+
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
+                <p class="text-gray-400">Generate accurate prompts in seconds without slowing down your browsing.</p>
+            </div>
+
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-copy text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Easy Copy</h3>
+                <p class="text-gray-400">One-click copy functionality for generated prompts and descriptions.</p>
+            </div>
+
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-lock text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Privacy Focused</h3>
+                <p class="text-gray-400">All processing happens locally - your images never leave your device.</p>
+            </div>
+
+            <div class="card p-6 fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-palette text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Creative Applications</h3>
+                <p class="text-gray-400">Perfect for writers, designers, and content creators seeking inspiration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="container mx-auto px-4 py-16 bg-gray-900 rounded-2xl my-16">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">How Pixli Works</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Transform your browsing experience in just a few clicks</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="mb-10 flex">
+                    <div class="text-3xl font-bold text-blue-500 mr-4">1</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Install the Extension</h3>
+                        <p class="text-gray-400">Add Pixli to Chrome with one click from the Chrome Web Store.</p>
+                    </div>
+                </div>
+
+                <div class="mb-10 flex">
+                    <div class="text-3xl font-bold text-blue-500 mr-4">2</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Browse as Normal</h3>
+                        <p class="text-gray-400">Visit your favorite sites like Google Images, Pinterest</p>
+                    </div>
+                </div>
+
+                <div class="mb-10 flex">
+                    <div class="text-3xl font-bold text-blue-500 mr-4">3</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Click the Pixli Button</h3>
+                        <p class="text-gray-400">When you see an image you want to analyze, click the Pixli button that
+                            appears.</p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="text-3xl font-bold text-blue-500 mr-4">4</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Get Your Prompt</h3>
+                        <p class="text-gray-400">Copy the generated prompt or description for your creative projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="browser-mockup w-full max-w-md">
+                    <div class="browser-header">
+                        <div class="browser-dot dot-red"></div>
+                        <div class="browser-dot dot-yellow"></div>
+                        <div class="browser-dot dot-green"></div>
+                    </div>
+                    <div class="p-4 bg-gray-800">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                                <i class="fas fa-bolt text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Pixli Analysis Complete</p>
+                                <p class="text-xs text-gray-400">Detailed prompt generated</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-900 p-4 rounded-lg mb-4">
+                            <p class="text-sm">A serene landscape at sunset with majestic mountains in the background, a
+                                calm lake reflecting the orange and purple sky, and pine trees silhouetted against the
+                                vibrant colors. The scene evokes peace and tranquility, with a cool evening atmosphere.
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button
+                                class="px-4 py-2 bg-gray-700 rounded-lg text-sm hover:bg-gray-600 transition">Regenerate</button>
+                            <button
+                                class="px-4 py-2 bg-blue-600 rounded-lg text-sm hover:bg-blue-700 transition flex items-center">
+                                <i class="fas fa-copy mr-2"></i> Copy Prompt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">See Pixli in Action</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Watch how Pixli transforms images into powerful prompts with AI
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="aspect-w-16 aspect-h-9 bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="w-full h-0 relative pb-[56.25%] bg-gray-800 rounded-2xl overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <div
+                                class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer">
+                                <i class="fas fa-play text-white text-3xl"></i>
+                            </div>
+                            <p class="text-lg font-medium">Click to watch demo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                <div class="bg-gray-800 p-4 rounded-xl text-center">
+                    <i class="fas fa-download text-blue-400 text-2xl mb-2"></i>
+                    <h4 class="font-bold mb-1">Easy Installation</h4>
+                    <p class="text-sm text-gray-400">Add to Chrome in seconds</p>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-xl text-center">
+                    <i class="fas fa-hand-pointer text-blue-400 text-2xl mb-2"></i>
+                    <h4 class="font-bold mb-1">Simple to Use</h4>
+                    <p class="text-sm text-gray-400">One-click analysis</p>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-xl text-center">
+                    <i class="fas fa-infinity text-blue-400 text-2xl mb-2"></i>
+                    <h4 class="font-bold mb-1">Unlimited Possibilities</h4>
+                    <p class="text-sm text-gray-400">For all your creative projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">What Users Say</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Join thousands of satisfied users who enhanced their workflow
+                with Pixli</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold mr-3">
+                        JD</div>
+                    <div>
+                        <h4 class="font-bold">John Doe</h4>
+                        <p class="text-sm text-gray-400">Content Creator</p>
+                    </div>
+                </div>
+                <p class="text-gray-300">"Pixli has transformed how I come up with content ideas. The prompts are
+                    incredibly detailed and creative!"</p>
+            </div>
+
+            <div class="card p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold mr-3">
+                        AS</div>
+                    <div>
+                        <h4 class="font-bold">Anna Smith</h4>
+                        <p class="text-sm text-gray-400">Digital Artist</p>
+                    </div>
+                </div>
+                <p class="text-gray-300">"As an artist, I'm constantly seeking inspiration. Pixli helps me break through
+                    creative blocks with its insightful prompts."</p>
+            </div>
+
+            <div class="card p-6">
+                <div class="flex items-center mb-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold mr-3">
+                        MJ</div>
+                    <div>
+                        <h4 class="font-bold">Mike Johnson</h4>
+                        <p class="text-sm text-gray-400">Marketing Director</p>
+                    </div>
+                </div>
+                <p class="text-gray-300">"Our social media team uses Pixli daily to generate engaging captions and
+                    content ideas. It's become an essential tool."</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Choose Your Plan</h2>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Pixli offers flexible plans to suit your needs, from
+                casual browsing to professional content creation</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Free Plan -->
+            <div class="card p-6 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold mb-2">Free</h3>
+                    <div class="price text-3xl font-bold mb-4">$0 / month</div>
+                    <p class="text-gray-400">Perfect for trying out Pixli's capabilities</p>
+                </div>
+
+                <div class="mb-6 flex-1">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>5 generations / day</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Basic prompt generation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Works on all supported sites</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" class="btn-primary text-center">Get Started Free</a>
+            </div>
+
+            <!-- Starter Plan -->
+            <div class="card p-6 flex flex-col border-2 border-blue-600 relative">
+                <div class="absolute top-0 right-0 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    POPULAR
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                    <div class="price text-3xl font-bold mb-4">$4.99 / month</div>
+                    <p class="text-gray-400">Great for regular users</p>
+                </div>
+
+                <div class="mb-6 flex-1">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>20 generations / day</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Enhanced prompt generation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>All future features included</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" class="btn-primary text-center">Choose Starter</a>
+                <p class="text-center text-gray-400 mt-3">Good for light usage</p>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="card p-6 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                    <div class="price text-3xl font-bold mb-4">$9.99 / month</div>
+                    <p class="text-gray-400">For power users and professionals</p>
+                </div>
+
+                <div class="mb-6 flex-1">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>50 generations / day (~1500 / month)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Advanced prompt customization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Export capabilities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>All future features included</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#" class="btn-primary text-center">Choose Pro</a>
+                <p class="text-center text-gray-400 mt-3">For power users</p>
+            </div>
+        </div>
+
+
+        <div class="text-center mt-12" id="contactSection">
+            <p class="text-gray-400">All plans include full access to Pixli's image analysis features on all supported
+                websites</p>
+
+            <!-- Custom Plan Option -->
+            <div  class="mt-8 p-6 bg-gray-800 rounded-xl border border-gray-700 max-w-2xl mx-auto">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-900 flex items-center justify-center mr-4">
+                        <i class="fas fa-crown text-yellow-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Need More Than 50 Generations Per Day?</h3>
+                </div>
+                <p class="text-gray-300 mb-4">We offer custom enterprise plans for high-volume users and special
+                    requirements.</p>
+                <a href="mailto:support@doubletick.ai"
+                    class="inline-flex items-center px-5 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Contact Us at Support@doubletick.ai
+                </a>
+            </div>
+
+            <div class="mt-6 flex justify-center space-x-4">
+                <div class="flex items-center">
+                    <i class="fas fa-lock text-green-500 mr-2"></i>
+                    <span class="text-sm">Secure payment</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-sync-alt text-green-500 mr-2"></i>
+                    <span class="text-sm">Cancel anytime</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt text-green-500 mr-2"></i>
+                    <span class="text-sm">Privacy guaranteed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Everything you need to know about Pixli</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+            <div class="card p-6 mb-4">
+                <h3 class="font-bold text-lg mb-2">How does Pixli work?</h3>
+                <p class="text-gray-400">Pixli uses advanced AI algorithms to analyze images and generate detailed
+                    descriptions and creative prompts. When you click the Pixli button on any supported website, it
+                    processes the image and provides you with a comprehensive analysis.</p>
+            </div>
+
+            <div class="card p-6 mb-4">
+                <h3 class="font-bold text-lg mb-2">Which websites does Pixli work on?</h3>
+                <p class="text-gray-400">Pixli works on most websites with images, including Google Images, Pinterest,
+                    Instagram, Twitter, and many others. If you find a site where it doesn't work, please contact our
+                    support team.</p>
+            </div>
+
+            <div class="card p-6 mb-4">
+                <h3 class="font-bold text-lg mb-2">Is my data secure with Pixli?</h3>
+                <p class="text-gray-400">Absolutely! Pixli processes all images locally on your device. Your images are
+                    never uploaded to our servers, ensuring complete privacy and security.</p>
+            </div>
+
+            <div class="card p-6 mb-4">
+                <h3 class="font-bold text-lg mb-2">What are the subscription plans?</h3>
+                <p class="text-gray-400">Pixli offers a free tier with limited generations per day. For power users, we
+                    offer Starter ($4.99/month) and Pro ($9.99/month) plans with increased generation limits and
+                    additional features.</p>
+            </div>
+
+            <div class="card p-6">
+                <h3 class="font-bold text-lg mb-2">How can I contact support?</h3>
+                <p class="text-gray-400">Our support team is available 24/7 at Support@doubletick.ai. We typically
+                    respond
+                    to all inquiries within a few hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container mx-auto px-4 py-12 border-t border-gray-800">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-blue flex items-center justify-center">
+                        <div>
+                            <img src="./logo.jpg" alt="">
+                        </div>
+                    </div>
+                    <span class="text-xl font-bold">Pixli</span>
+                </div>
+                <p class="text-gray-400">Transforming images into powerful prompts with AI technology.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-4">Product</h4>
+                <ul class="space-y-2">
+                    <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                    <li><a href="#pricing" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-4">Company</h4>
+                <ul class="space-y-2">
+                    <li><a href="#faq" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                    <li><a href="#contactSection" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-4">Connect</h4>
+                <div class="flex space-x-4 mb-4">
+                    <a href="#"
+                        class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400">Support@doubletick.ai</p>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400">© 2023 Pixli. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                <a href="terms.html" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                <a href="cookies.html" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+
+            // Check on load
+            checkFade();
+
+            // Check on scroll
+            window.addEventListener('scroll', checkFade);
+        });
+    </script>
+</body>
+
+</html>
